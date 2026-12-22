@@ -250,7 +250,7 @@ footer{background:var(--deep);color:#e9e6de;padding:56px max(20px,5vw) 64px}foot
 #adm{border:0;background:none;color:#b9b6ab;font:15px var(--sans);min-height:44px;padding:0;cursor:pointer}
 .slot{position:relative;overflow:hidden}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal figure img+figcaption,.gal .cap{position:static}.gal li{list-style:none}.gal .cap{font-size:16px;margin-top:8px}
-.item{border-bottom:1px solid var(--line)}.item summary{cursor:pointer;padding:17px 4px}.item .bd{padding:0 4px 24px}.item .bd img,.post img{width:100%;margin-top:16px}.pre{white-space:pre-line}
+.item{border-bottom:1px solid var(--line)}.item summary{cursor:pointer;padding:17px 4px}.item .bd{padding:0 4px 24px}.item .bd img,.post img{width:100%;margin-top:16px}.pre{white-space:pre-line}.b>.wide{max-width:1080px}.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start;margin-top:14px}.item .bd .sheets img{display:block;margin:0;border:1px solid var(--line)}.faq .bd .go{justify-content:flex-start;margin-top:18px!important;padding:0 4px 8px}
 .yr{font:500 24px var(--serif);color:var(--green);margin-top:44px}.rows .ev+.ev{margin-top:4px}.ev small{color:var(--soft);font-size:15px;margin-left:8px}
 /* 사진이 들어가면 자르지 않고 원본 비율대로 보인다 */
 .slot:has(img){display:block;aspect-ratio:auto!important;max-height:none;min-height:0!important;padding:0;background:none;align-self:center}.slot:has(img) figcaption{display:none}.slot:has(img) img{position:static;height:auto;object-fit:fill}
@@ -260,7 +260,7 @@ footer{background:var(--deep);color:#e9e6de;padding:56px max(20px,5vw) 64px}foot
 .ed [data-k]{outline:1px dashed #b08a4a;outline-offset:3px;cursor:text}.ed [data-k]:hover{background:#b08a4a26}.ed [data-k]:focus{outline:2px solid #b08a4a;background:#b08a4a1f}.ed [data-k].dirty{outline-color:#c2562f;outline-style:solid}
 .ed [data-bg]{position:relative}.tool{font:500 15px/1.3 var(--sans);min-height:44px;padding:8px 16px;border:1px solid var(--green);border-radius:2px;background:#fff;color:var(--green);cursor:pointer}.pb{position:absolute;right:16px;top:16px;z-index:2}.band .pb{top:96px}.add{display:block;margin:0 auto 28px;background:var(--green);color:#fff}.fx{margin:6px 0 10px;min-height:36px;padding:4px 12px}
 .ed{padding-bottom:88px}#bar{position:fixed;inset:auto 0 0;z-index:20;display:none;align-items:center;flex-wrap:wrap;gap:8px;padding:12px max(16px,4vw);background:var(--deep);color:#fff;font-size:15px;line-height:1.5}.ed #bar{display:flex}#msg{flex:1 1 220px}#bar .pri{background:#e8c98a;border-color:#e8c98a;color:#262d27}#bar button:disabled{opacity:.5;cursor:default}
-#fm{border:0;padding:0;width:min(560px,calc(100vw - 32px));max-height:88vh;margin:auto;color:var(--ink);background:#fff;border-radius:4px}#fm::backdrop{background:#1c231db3}#fm form{padding:26px 24px;display:grid;gap:16px}#fm h2{font-size:24px}#fm label{display:grid;gap:5px;font-weight:600;font-size:15px}#fm input,#fm textarea{width:100%;font:16px/1.6 var(--sans);color:inherit;background:#fff;border:1px solid #a39d8c;border-radius:2px;padding:10px 12px;min-height:48px}#fm textarea{min-height:130px;resize:vertical}#fm p{font-size:15px;line-height:1.7}#fm .er{color:#a5371b}#fm .bt{display:flex;flex-wrap:wrap;gap:8px}#fm .pri{background:var(--green);color:#fff}
+#fm{border:0;padding:0;width:min(560px,calc(100vw - 32px));max-height:88vh;margin:auto;color:var(--ink);background:#fff;border-radius:4px}#fm::backdrop{background:#1c231db3}#fm form{padding:26px 24px;display:grid;gap:16px}#fm h2{font-size:24px}#fm label{display:grid;gap:5px;font-weight:600;font-size:15px}#fm input,#fm textarea{width:100%;font:16px/1.6 var(--sans);color:inherit;background:#fff;border:1px solid #a39d8c;border-radius:2px;padding:10px 12px;min-height:48px}#fm label.ck{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:-10px}#fm .ck input{width:20px;height:20px;min-height:0;flex:none}#fm textarea{min-height:130px;resize:vertical}#fm p{font-size:15px;line-height:1.7}#fm .er{color:#a5371b}#fm .bt{display:flex;flex-wrap:wrap;gap:8px}#fm .pri{background:var(--green);color:#fff}
 </style>
 <div aria-label="편집 도구" id="bar" role="region"><span aria-live="polite" id="msg"></span><button class="tool" id="orig">처음 글로</button><button class="tool pri" disabled="" id="save">저장</button><button class="tool" id="out">편집 마치기</button></div>
 <dialog id="fm"></dialog>
@@ -284,7 +284,7 @@ if($('copy'))$('copy').onclick=async e=>{const b=e.currentTarget;try{await navig
 /* ── 게시판 ── f: 입력 칸 [이름, 설명] */
 const BD={
  notice:{n:'공지',f:{date:'날짜',title:'제목',body:'내용',link:'관련 주소',file:'사진 또는 PDF'}},
- bulletin:{n:'주보',f:{date:'날짜',title:'제목',file:'주보 파일 (PDF 또는 사진)'}},
+ bulletin:{n:'주보',f:{date:'날짜',title:'제목',set:''},set:[['image','첫째 사진 (앞면)'],['image','둘째 사진 (뒷면)'],['pdf','PDF 파일']]},
  news:{n:'소식',f:{date:'날짜',title:'제목',body:'내용',link:'관련 주소',file:'사진'},img:1},
  sermon:{n:'설교',f:{date:'설교한 날짜',title:'설교 제목',body:'본문 말씀과 설교자',link:'유튜브 주소'}},
  notes:{n:'설교 자료',f:{date:'날짜',title:'제목',body:'내용',link:'관련 주소',file:'파일 (PDF 또는 사진)'}},
@@ -296,13 +296,17 @@ const of=b=>{const a=D.posts.map((p,i)=>({...p,i})).filter(p=>p.board===b);
  if(b==='people')return a;if(b==='calendar'){const k=p=>p.date.padEnd(10,'~');return a.sort((x,y)=>k(x)<k(y)?-1:k(x)>k(y)?1:x.i-y.i)};
  return a.sort((x,y)=>x.date>y.date?-1:x.date<y.date?1:x.i-y.i)};
 const src=(v,t)=>/^(data:image|https:)/.test(v)?esc(v):/^[\w-]{10,}$/.test(v)?(t==='image'?`https://lh3.googleusercontent.com/d/${v}=w1600`:`https://drive.google.com/file/d/${v}/view`):'';
+/* 파일이 여럿이면 file, ftype, fname에 차례대로 이어 적는다 (주보) */
+const files=p=>p.file?p.file.split('|').map((f,i)=>({file:f,ftype:(p.ftype||'').split('|')[i]||'',fname:(p.fname||'').split('|')[i]||''})):[];
 const pic=p=>p.file&&p.ftype==='image'?`<img src="${src(p.file,'image')}" alt="${esc(p.title)}" loading="lazy">`:'';
 const fix=p=>on?`<button class="tool fx" data-fix="${esc(p.id)}">고치기</button>`:'';
 const links=p=>{const l=safe(p.link),f=p.file&&p.ftype!=='image'?src(p.file):'';return (l?`<p><a href="${l}">자세히 보기</a></p>`:'')+(f?`<p><a href="${f}">${esc(p.fname||'파일 열기')}</a></p>`:'')};
 const li=p=>`<li>${safe(p.link)?`<a href="${safe(p.link)}">`:'<a>'}<b>${esc(p.title)}</b><span>${esc(p.body)}</span></a>${fix(p)}</li>`;
 const post=p=>`<div>${fix(p)}<details class="item"><summary><b>${esc(p.title)}</b> <span>${day(p.date)}</span></summary><div class="bd"><p class="pre">${esc(p.body)}</p>${pic(p)}${links(p)}</div></details></div>`;
+const sheet=(p,i)=>{const F=files(p),m=F.filter(f=>f.ftype==='image'),d=F.filter(f=>f.ftype!=='image');
+ return `<div>${fix(p)}<details class="item"${i?'':' open'}><summary><b>${esc(p.title)}</b> <span>${day(p.date)}</span></summary><div class="bd">${m.length?`<div class="sheets">${m.map((f,j)=>`<a href="${src(f.file,'image').replace('=w1600','=w2600')}"><img src="${src(f.file,'image')}" alt="${esc(p.title)} ${j+1}면" loading="lazy"></a>`).join('')}</div>`:''}${d.map(f=>`<p class="go"><a class="btn" href="${src(f.file)}">PDF로 보기</a></p>`).join('')}</div></details></div>`};
 const plain=a=>`<section class="b"><div class="faq">${a.map(post).join('')}</div></section>`;
-const DRAW={notice:plain,bulletin:plain,notes:plain,
+const DRAW={notice:plain,bulletin:a=>`<section class="b"><div class="faq wide">${a.map(sheet).join('')}</div></section>`,notes:plain,
  news:a=>`<ul class="post">${a.map(p=>`<li><time>${day(p.date)}</time><h3>${esc(p.title)}</h3><p class="pre">${esc(p.body)}</p>${pic(p)}${links(p)}${fix(p)}</li>`).join('')}</ul>`,
  sermon:([f,...r])=>`<section class="b"><span class="pill">최근 설교</span><h2>${esc(f.title)}</h2><p>${esc(f.body)}</p>${safe(f.link)?`<p class="go"><a class="btn" href="${safe(f.link)}">유튜브에서 듣기</a></p>`:''}${fix(f)}</section>${r.length?`<section class="b tone"><span class="pill">지난 설교</span><ul class="list">${r.map(li).join('')}</ul></section>`:''}`,
  photo:a=>`<ul class="gal">${a.map(p=>`<li><figure class="slot">${pic(p)}</figure><p class="cap">${esc(p.title)}</p>${fix(p)}</li>`).join('')}</ul>`,
@@ -365,9 +369,9 @@ const load=async()=>{if(!URL_)return;const r=await(await fetch(URL_)).json();if(
 load().catch(()=>{});
 const saveTexts=async o=>{if(URL_)await call('texts',{items:o});for(const k in o)o[k]==null?delete D.texts[k]:D.texts[k]=o[k];keep()};
 const b64=b=>new Promise((y,n)=>{const r=new FileReader;r.onload=()=>y(r.result);r.onerror=n;r.readAsDataURL(b)});
-const upload=async f=>{let b=f,image=f.type.startsWith('image/');
+const upload=async(f,max=1920)=>{let b=f,image=f.type.startsWith('image/');
  if(image){let m;try{m=await createImageBitmap(f)}catch(e){throw Error('이 사진 형식은 열 수 없습니다. JPG나 PNG로 바꾸어 올려 주세요.')}
-  const s=Math.min(1,1920/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*s;c.height=m.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
+  const s=Math.min(1,max/Math.max(m.width,m.height)),c=document.createElement('canvas');c.width=m.width*s;c.height=m.height*s;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(m,0,0,c.width,c.height);b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}
  else if(f.type!=='application/pdf')throw Error('사진이나 PDF 파일만 올릴 수 있습니다.');
  if(b.size>15e6)throw Error('파일이 너무 큽니다. 15MB보다 작은 파일로 올려 주세요.');
  const d=await b64(b);if(!URL_&&!image)throw Error('연습 모드에서는 PDF를 올릴 수 없습니다. 사진으로 시험해 보세요.');
@@ -397,14 +401,17 @@ const login=t=>{const f=form(`<h2>관리자 로그인</h2><p>${esc(t||'교회 �
  f.onsubmit=async e=>{e.preventDefault();er('확인하고 있습니다.');try{token=(await call('login',{pw:$('pw').value})).token;fm.close();if(!on){await load().catch(()=>{});edit(true)}else rest()}catch(x){er(x.message)}}};
 $('adm').onclick=()=>on?edit(false):!URL_||token?edit(true):login();
 
-const write=(b,p={})=>{const B=BD[b],neu=!p.id,f=form(`<h2>${B.n} ${neu?'새로 올리기':'고치기'}</h2>`+Object.entries(B.f).map(([k,l])=>`<label>${l}`+(k==='body'?`<textarea id="f-body">${esc(p.body)}</textarea>`:k==='file'?`${p.file?`<span style="font-weight:400">지금 올라간 파일: ${esc(p.fname||'있음')}</span>`:''}<input type="file" id="f-file" accept="image/*${B.img?'':',application/pdf'}">`:`<input id="f-${k}" ${k==='date'?'placeholder="2027-01-03" inputmode="numeric"':''} ${k==='title'?'required':''} value="${esc(p[k]??(k==='date'?today():''))}">`)+'</label>').join('')+`<p class="er" role="alert"></p><div class="bt"><button class="tool pri">${neu?'올리기':'저장'}</button><button class="tool" type="button" data-x>닫기</button>${neu?'':'<button class="tool" type="button" id="del">지우기</button>'}</div>`);
+const write=(b,p={})=>{const B=BD[b],neu=!p.id,had=files(p),im=had.filter(f=>f.ftype==='image'),slots=B.set?[im[0],im[1],had.find(f=>f.ftype!=='image')]:[],f=form(`<h2>${B.n} ${neu?'새로 올리기':'고치기'}</h2>`+Object.entries(B.f).map(([k,l])=>k==='set'?B.set.map(([t,n],i)=>{const o=slots[i];return `<label>${n}${o?`<span style="font-weight:400">지금: ${esc(o.fname||'올라가 있음')}</span>`:''}<input type="file" id="f-s${i}" accept="${t==='pdf'?'application/pdf,.pdf':'image/*'}"></label>${o?`<label class="ck"><input type="checkbox" id="f-x${i}">이 파일 빼기</label>`:''}`}).join(''):`<label>${l}`+(k==='body'?`<textarea id="f-body">${esc(p.body)}</textarea>`:k==='file'?`${p.file?`<span style="font-weight:400">지금 올라간 파일: ${esc(p.fname||'있음')}</span>`:''}<input type="file" id="f-file" accept="image/*${B.img?'':',application/pdf'}">`:`<input id="f-${k}" ${k==='date'?'placeholder="2027-01-03" inputmode="numeric"':''} ${k==='title'?'required':''} value="${esc(p[k]??(k==='date'?today():''))}">`)+'</label>').join('')+(B.set?'<p>사진은 JPG와 PNG, 파일 하나에 15MB까지 올릴 수 있습니다. 사진이나 PDF 가운데 하나만 올려도 됩니다.</p>':'')+`<p class="er" role="alert"></p><div class="bt"><button class="tool pri">${neu?'올리기':'저장'}</button><button class="tool" type="button" data-x>닫기</button>${neu?'':'<button class="tool" type="button" id="del">지우기</button>'}</div>`);
  const v=k=>$('f-'+k)?.value.trim()??p[k]??'';let busy=false;
  f.onsubmit=async e=>{e.preventDefault();if(busy)return;const d=v('date'),l=v('link'),file=$('f-file')?.files[0];
   if((d||b==='calendar')&&!/^\d{4}-(0[1-9]|1[0-2])(-(0[1-9]|[12]\d|3[01]))?$/.test(d))return er('날짜는 2027-01-03처럼 적어 주세요.');
   if(l&&!/^https?:\/\//.test(l))return er('주소는 https:// 로 시작하게 적어 주세요.');
+  if(B.set&&!slots.some((o,i)=>$('f-s'+i).files[0]||(o&&!$('f-x'+i)?.checked)))return er('사진이나 PDF를 하나 이상 골라 주세요.');
   if(b==='photo'&&neu&&!file)return er('사진을 골라 주세요.');
   busy=true;er('저장하고 있습니다.');
   try{const n={id:p.id||'',board:b,date:d,title:v('title'),body:v('body'),link:l,file:p.file||'',ftype:p.ftype||'',fname:p.fname||'',...(file?await upload(file):{})};
+   if(B.set){const out=[];for(let i=0;i<slots.length;i++){const s=$('f-s'+i).files[0];if(s){if((B.set[i][0]==='pdf')!==(s.type==='application/pdf'))throw Error(`${B.set[i][1]} 칸에는 ${B.set[i][0]==='pdf'?'PDF만':'사진만'} 올릴 수 있습니다.`);er(`${B.set[i][1]} 올리는 중입니다.`);out.push(slots[i]=await upload(s,2600));$('f-s'+i).value='';if($('f-x'+i))$('f-x'+i).checked=false}else if(slots[i]&&!$('f-x'+i)?.checked)out.push(slots[i])}
+    n.file=out.map(o=>o.file).join('|');n.ftype=out.map(o=>o.ftype).join('|');n.fname=out.map(o=>o.fname.replace(/\|/g,' ')).join('|')}
    n.id=URL_?(await call('post',{post:n})).id:n.id||'p'+Date.now();
    const i=D.posts.findIndex(x=>x.id===n.id);i<0?D.posts.push(n):D.posts[i]=n;keep();draw();fm.close();say(URL_?'올렸습니다. 이제 모든 방문자에게 보입니다.':'올렸습니다. 연습 모드라 이 브라우저에서만 보입니다.')}catch(x){busy=false;if(fm.querySelector('.er'))er(x.message)}};
  if(!neu){let sure=false;$('del').onclick=async()=>{if(!sure){sure=true;$('del').textContent='한 번 더 누르면 지웁니다';return}if(busy)return;busy=true;try{if(URL_)await call('del',{id:p.id});D.posts=D.posts.filter(x=>x.id!==p.id);keep();draw();fm.close();say('지웠습니다.')}catch(x){busy=false;er(x.message)}}}};
