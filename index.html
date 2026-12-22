@@ -250,7 +250,9 @@ footer{background:var(--deep);color:#e9e6de;padding:56px max(20px,5vw) 64px}foot
 #adm{border:0;background:none;color:#b9b6ab;font:15px var(--sans);min-height:44px;padding:0;cursor:pointer}
 .slot{position:relative;overflow:hidden}.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .gal figure img+figcaption,.gal .cap{position:static}.gal li{list-style:none}.gal .cap{font-size:16px;margin-top:8px}
-.item{border-bottom:1px solid var(--line)}.item summary{cursor:pointer;padding:17px 4px}.item .bd{padding:0 4px 24px}.item .bd img,.post img{width:100%;margin-top:16px}.pre{white-space:pre-line}.b>.wide{max-width:1080px}.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start;margin-top:14px}.item .bd .sheets img{display:block;margin:0;border:1px solid var(--line)}.faq .bd .go{justify-content:flex-start;margin-top:18px!important;padding:0 4px 8px}
+.item{border-bottom:1px solid var(--line)}.item summary{cursor:pointer;padding:17px 4px}.item .bd{padding:0 4px 24px}.item .bd img,.post img{width:100%;margin-top:16px}.car{display:flex;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.car::-webkit-scrollbar{display:none}.slot .car img{flex:0 0 100%;scroll-snap-align:start}.cn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--ink);font-size:16px;padding-top:6px}.slot .cn span{display:inline;min-width:4em;text-align:center;font-size:16px}
+.ph{display:grid;gap:8px}.ph li{display:flex;align-items:center;gap:8px}.ph img{width:64px;height:64px;object-fit:cover}.ph span{flex:1}.ph .tool{padding:6px 10px}.ph button:disabled{opacity:.35;cursor:default}
+.pre{white-space:pre-line}.b>.wide{max-width:1080px}.sheets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start;margin-top:14px}.item .bd .sheets img{display:block;margin:0;border:1px solid var(--line)}.faq .bd .go{justify-content:flex-start;margin-top:18px!important;padding:0 4px 8px}
 .yr{font:500 24px var(--serif);color:var(--green);margin-top:44px}.rows .ev+.ev{margin-top:4px}.ev small{color:var(--soft);font-size:15px;margin-left:8px}
 /* 사진이 들어가면 자르지 않고 원본 비율대로 보인다 */
 .slot:has(img){display:block;aspect-ratio:auto!important;max-height:none;min-height:0!important;padding:0;background:none;align-self:center}.slot:has(img) figcaption{display:none}.slot:has(img) img{position:static;height:auto;object-fit:fill}
@@ -329,11 +331,20 @@ const draw=()=>{
 /* ── 글과 사진 덮어쓰기 ── */
 const T=all('[data-k]');T.forEach(e=>e._o=e.innerHTML);
 const put=(e,v)=>{if(v==null)e.innerHTML=e._o;else e.innerHTML=esc(v).replace(/\n/g,'<br>');e.toggleAttribute('data-empty',v==='')};
+/* 사진 자리: 한 장이면 그대로, 여러 장이면 옆으로 넘긴다. 파일 이름표는 | 로 이어 적는다 */
+const raw=v=>src(v,'image').replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c)),ICON=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}"/></svg>`;
+const album=(e,v)=>{if(e._v===v)return;e._v=v;all('img,.car,.cn',e).forEach(x=>x.remove());if(!v)return;
+ const name=e.querySelector('figcaption').firstChild.textContent,L=v.split('|'),im=L.map((f,i)=>{const m=new Image;m.alt=L.length>1?`${name} ${i+1}`:name;m.src=raw(f);return m});
+ if(L.length===1)return e.append(im[0]);
+ const c=document.createElement('div'),n=document.createElement('div');c.className='car';c.tabIndex=0;c.setAttribute('role','region');c.setAttribute('aria-label',`${name} ${L.length}장, 옆으로 넘겨 보기`);c.append(...im);
+ n.className='cn';n.innerHTML=`<button class="ic" aria-label="이전 사진">${ICON(-1)}</button><span aria-live="polite"></span><button class="ic" aria-label="다음 사진">${ICON(1)}</button>`;
+ const at=()=>Math.round(c.scrollLeft/(c.clientWidth||1)),go=d=>c.scrollTo({left:(at()+d+L.length)%L.length*c.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),mark=()=>n.children[1].textContent=`${at()+1} / ${L.length}`;
+ n.firstChild.onclick=()=>go(-1);n.lastChild.onclick=()=>go(1);c.onscroll=mark;c.onkeydown=k=>{const d={ArrowLeft:-1,ArrowRight:1}[k.key];if(d){k.preventDefault();go(d)}};mark();e.append(c,n)};
 const paint=()=>{
  for(const e of T)if(!dirty.has(e.dataset.k))put(e,D.texts[e.dataset.k]);
  for(const w of all('.wait')){const k=all('[data-k]',w);const s=w.closest('section');if(k.length)s.classList.toggle('gone',k.every(e=>e.hasAttribute('data-empty')))}
  for(const e of all('[data-bg]')){const v=D.texts[e.dataset.bg];v?e.style.setProperty('--img',`url("${src(v,'image')}")`):e.style.removeProperty('--img')}
- for(const e of all('[data-p]')){const v=D.texts[e.dataset.p];e.querySelector('img')?.remove();if(v){const i=new Image;i.alt=e.querySelector('figcaption').firstChild.textContent;i.src=src(v,'image').replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c));e.append(i)}}
+ for(const e of all('[data-p]'))album(e,D.texts[e.dataset.p]);
  draw()};
 
 /* ── 메뉴와 화면 이동 ── */
@@ -381,7 +392,7 @@ const upload=async(f,max=1920)=>{let b=f,image=f.type.startsWith('image/');
 const say=t=>$('msg').textContent=t,rest=()=>{$('save').disabled=!dirty.size;say(dirty.size?`저장하지 않은 글이 ${dirty.size}곳 있습니다.`:URL_?'고칠 글을 누르세요.':'연습 모드입니다. 고친 내용은 이 브라우저에서만 보입니다.')};
 const edit=v=>{on=v;document.body.classList.toggle('ed',v);if(!v)dirty.clear();
  T.forEach(e=>{if(v){e.contentEditable='plaintext-only';if(e.contentEditable!=='plaintext-only')e.contentEditable='true'}else{e.removeAttribute('contenteditable');e.classList.remove('dirty')}});
- all('.pb').forEach(b=>b.remove());if(v){all('[data-p],[data-bg]').forEach(e=>{const b=document.createElement('button');b.className='tool pb';b.textContent=e.dataset.bg?'배경 사진 바꾸기':'사진 바꾸기';e.append(b)});all('main .faq details').forEach(d=>d.open=true)}
+ all('.pb').forEach(b=>b.remove());if(v){all('[data-p],[data-bg]').forEach(e=>{const b=document.createElement('button');b.className='tool pb';b.textContent=e.dataset.bg?'배경 사진 바꾸기':'사진 올리기';e.append(b)});all('main .faq details').forEach(d=>d.open=true)}
  paint();rest()};
 const read=e=>e.innerText.replace(/\u00a0/g,' ').replace(/\n+$/,'').trim();
 addEventListener('input',e=>{const k=e.target.closest?.('[data-k]');if(!on||!k)return;dirty.set(k.dataset.k,read(k));k.classList.add('dirty');k.toggleAttribute('data-empty',!read(k));if(!read(k))k.textContent='';rest()});
@@ -418,10 +429,19 @@ const write=(b,p={})=>{const B=BD[b],neu=!p.id,had=files(p),im=had.filter(f=>f.f
 const photo=(k)=>{const f=form(`<h2>사진 바꾸기</h2><label>새 사진<input type="file" id="f-pic" accept="image/*"></label><p class="er" role="alert"></p><div class="bt"><button class="tool pri">바꾸기</button><button class="tool" type="button" data-x>닫기</button>${D.texts[k]?'<button class="tool" type="button" id="rm">처음 그림으로</button>':''}</div>`);let busy=false;
  const run=async g=>{if(busy)return;busy=true;er('저장하고 있습니다.');try{await saveTexts({[k]:await g()});paint();fm.close();say('사진을 바꾸었습니다.')}catch(x){busy=false;if(fm.querySelector('.er'))er(x.message)}};
  f.onsubmit=e=>{e.preventDefault();const p=$('f-pic').files[0];p?run(async()=>(await upload(p)).file):er('사진을 골라 주세요.')};if($('rm'))$('rm').onclick=()=>run(async()=>null)};
+/* 사진 여러 장: 더하기, 차례 바꾸기, 빼기 */
+const photos=k=>{const MAX=10;let L=(D.texts[k]||'').split('|').filter(Boolean),busy=false;
+ const f=form(`<h2>사진 올리기</h2><p>여러 장을 올리면 방문자가 옆으로 넘겨 봅니다. ${MAX}장까지 올릴 수 있습니다.</p><ol class="ph"></ol><label>사진 더하기 (여러 장을 한꺼번에 골라도 됩니다)<input type="file" id="f-many" accept="image/*" multiple></label><p class="er" role="alert"></p><div class="bt"><button class="tool pri">저장</button><button class="tool" type="button" data-x>닫기</button></div>`),ol=f.querySelector('.ph');
+ const list=()=>{ol.innerHTML=L.map((v,i)=>`<li><img src="${src(v,'image')}" alt="${i+1}번째 사진"><span>${i+1}</span><button class="tool" type="button" data-m="${i}" data-d="-1"${i?'':' disabled'}>앞으로</button><button class="tool" type="button" data-m="${i}" data-d="1"${i<L.length-1?'':' disabled'}>뒤로</button><button class="tool" type="button" data-r="${i}">빼기</button></li>`).join('')};list();
+ ol.onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.r)L.splice(+b.dataset.r,1);else{const i=+b.dataset.m,j=i+ +b.dataset.d;[L[i],L[j]]=[L[j],L[i]]}list();er('저장을 누르면 홈페이지에 반영됩니다.')};
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;let F=[...$('f-many').files];if(L.length+F.length>MAX)return er(`${MAX}장까지 올릴 수 있습니다. 지금 ${L.length}장이 있습니다.`);busy=true;
+  try{const n=F.length;while(F.length){er(`사진 ${n-F.length+1} / ${n} 올리는 중입니다.`);L.push((await upload(F[0])).file);F.shift()}
+   er('저장하고 있습니다.');await saveTexts({[k]:L.length?L.join('|'):null});paint();fm.close();say('사진을 저장했습니다.')}
+  catch(x){busy=false;if(!fm.contains(f))return;const d=new DataTransfer;F.forEach(y=>d.items.add(y));$('f-many').files=d.files;list();er(x.message)}}};
 document.addEventListener('click',e=>{if(!on)return;const t=e.target,k=t.closest('[data-k]');
  if(k&&(t.closest('a')||t.closest('summary'))){e.preventDefault();k.focus();return}
  const a=t.closest('[data-add]'),x=t.closest('[data-fix]'),p=t.closest('.pb');
- if(a)write(a.dataset.add);else if(x){e.preventDefault();const o=D.posts.find(q=>q.id===x.dataset.fix);if(o)write(o.board,o)}else if(p){const h=p.parentNode;photo(h.dataset.bg||h.dataset.p)}},true);
+ if(a)write(a.dataset.add);else if(x){e.preventDefault();const o=D.posts.find(q=>q.id===x.dataset.fix);if(o)write(o.board,o)}else if(p){const h=p.parentNode;h.dataset.bg?photo(h.dataset.bg):photos(h.dataset.p)}},true);
 }
 </script>
 <style>
